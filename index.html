@@ -379,11 +379,7 @@ footer a{color:var(--muted-2)}
         <a href="tel:+421914365920">+421 914 365 920</a>
       </div>
     </div>
-    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <!-- Kľúč získate zdarma na web3forms.com (zadáte e-mail, kam majú chodiť správy) -->
-      <input type="hidden" name="access_key" value="VLOZTE_WEB3FORMS_KLUC">
-      <input type="hidden" name="subject" value="Nový dopyt z praktickyai.sk">
-      <input type="hidden" name="from_name" value="praktickyai.sk">
+    <form id="form" novalidate>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Meno a priezvisko<input type="text" name="meno" autocomplete="name" required></label>
       <label>Firma<input type="text" name="firma" autocomplete="organization"></label>
@@ -411,22 +407,26 @@ footer a{color:var(--muted-2)}
   btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Zavrieť menu':'Otvoriť menu');});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
 
+  // Dopyty idú do Google Apps Scriptu (tabuľka + e-mail). Bez adresy formulár otvorí e-mail.
+  var API='https://script.google.com/macros/s/AKfycbw00EbhmugAJnAvjNiu3TR8r0MI-yE0pj7z03TVV4Ntjl0IHFgl9J73J6_fC56IhLwcYw/exec';
   var form=document.getElementById('form'), msg=form.querySelector('.form-msg');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     msg.className='form-msg';
     if(!form.checkValidity()){msg.textContent='Vyplňte prosím meno, e-mail a súhlas.';msg.classList.add('err');return;}
-    if(form.access_key.value.indexOf('VLOZTE')===0){
+    if(!API){
       var b='Meno: '+form.meno.value+'\nFirma: '+form.firma.value+'\nE-mail: '+form.email.value+'\nTelefón: '+form.telefon.value+'\n\n'+form.sprava.value;
       location.href='mailto:miroslav@praktickyai.sk?subject='+encodeURIComponent('Dopyt z praktickyai.sk')+'&body='+encodeURIComponent(b);
       return;
     }
     var s=form.querySelector('button[type=submit]');s.disabled=true;msg.textContent='Odosielam…';
-    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+    var data={meno:form.meno.value,firma:form.firma.value,email:form.email.value,telefon:form.telefon.value,sprava:form.sprava.value,suhlas:form.suhlas.checked,botcheck:form.botcheck.checked};
+    // text/plain = bez CORS preflightu, Apps Script si JSON prečíta z postData
+    fetch(API,{method:'POST',body:JSON.stringify(data)})
       .then(function(r){return r.json();})
       .then(function(d){
-        if(d.success){form.reset();msg.textContent='Ďakujem, ozvem sa do 24 hodín.';msg.classList.add('ok');}
-        else{throw 0;}
+        if(d.ok){form.reset();msg.textContent='Ďakujem, ozvem sa do 24 hodín.';msg.classList.add('ok');}
+        else{msg.textContent=d.chyba||'Nepodarilo sa odoslať. Napíšte mi prosím na miroslav@praktickyai.sk.';msg.classList.add('err');}
       })
       .catch(function(){msg.textContent='Nepodarilo sa odoslať. Napíšte mi prosím na miroslav@praktickyai.sk.';msg.classList.add('err');})
       .finally(function(){s.disabled=false;});
