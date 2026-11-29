@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakticky AI – implementácia AI z praxe pre výrobné a stredné firmy</title>
+<meta name="description" content="Nie AI do procesov. Vaše procesy do AI. Implementácia umelej inteligencie vo firmách od vedúceho výrobnej prevádzky. Pevné ceny, prvý výsledok do 2 týždňov. Trenčín, celé Slovensko a Česko.">
+<link rel="canonical" href="https://praktickyai.sk/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16325C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:url" content="https://praktickyai.sk/">
+<meta property="og:title" content="Prakticky AI – Vaše procesy do AI">
+<meta property="og:description" content="Implementácia AI z reálnej praxe. Zaškolíme AI ako nového kolegu. Prvý výsledok do 2 týždňov, pevná cena.">
+<meta property="og:image" content="https://praktickyai.sk/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Prakticky AI",
+  "url": "https://praktickyai.sk/",
+  "description": "Implementácia umelej inteligencie vo firmách z reálnej praxe: workshopy, pilotné projekty a AI pracoviská.",
+  "areaServed": ["SK", "CZ"],
+  "founder": {"@type": "Person", "name": "Miroslav Balaj"},
+  "email": "miroslav@praktickyai.sk",
+  "address": {"@type": "PostalAddress", "streetAddress": "Soblahov 934", "postalCode": "913 38", "addressLocality": "Soblahov", "addressCountry": "SK"},
+  "parentOrganization": {"@type": "Organization", "name": "Spirit Family, s. r. o.", "taxID": "53014707"},
+  "priceRange": "690 € – 9 900 €"
+}
+</script>
+<style>
+:root{
+  --navy:#16325C; --navy-deep:#0E2240; --mint:#3CCB8A; --mint-text:#2B8A63;
+  --paper:#F4F1EA; --paper-2:#FBFAF6; --line:#DDD6C8; --line-2:#E6E0D3;
+  --ink-2:#2E4466; --muted:#4A5B75; --muted-2:#5A6B85; --warm:#5C5444; --ph:#D9D2C3;
+  --wrap:1200px; --r:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+a:hover{color:var(--navy-deep)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.04em;color:var(--muted-2);text-transform:uppercase}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,48px)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 22px;border-radius:8px;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-deep);color:#fff}
+.btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn-mint{background:var(--mint);color:var(--navy-deep)}
+.btn-mint:hover{background:#56D89D;color:var(--navy-deep)}
+.section{padding:96px 0}
+.band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:40px}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.head-row .head{margin-bottom:0}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .word{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.logo .pill{background:var(--mint);color:var(--navy-deep);font-size:14px;font-weight:800;padding:2px 9px;border-radius:999px}
+.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none}
+.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:15px}
+.menu-btn{display:none;background:none;border:1.5px solid var(--navy);border-radius:8px;width:48px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+  .nav.open{display:flex}
+  .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line-2)}
+  .nav .btn{margin-top:14px}
+}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.035em;line-height:1.0}
+.hero h1 span{color:var(--mint-text)}
+.hero .lead{font-size:20px;line-height:1.55;max-width:580px;color:var(--ink-2)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.photo{position:relative;margin:0;display:flex;flex-direction:column;gap:10px}
+.photo .frame{position:relative;flex:1 1 auto;min-height:440px;border-radius:var(--r);overflow:hidden;background:var(--ph)}
+/* kým nie je fotka: tmavomodrá plocha s mriežkou a logom (žiadny pomocný text na ostrom webe) */
+.photo .frame:not(:has(img)){background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px}
+.photo .frame:not(:has(img))::before{content:"";position:absolute;inset:0;background:url(favicon.svg) center/112px no-repeat}
+.photo .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted-2)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo .frame{min-height:340px}}
+
+/* proof */
+.proof .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;padding-top:40px;padding-bottom:40px}
+.proof .num{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.proof p{font-size:15px;color:var(--muted)}
+
+/* compare */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px}
+.col{border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:0}
+.col .label{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{font-size:17px;padding:14px 0;border-top:1px solid}
+.col-them{background:var(--paper-2);border:1px solid var(--line);color:var(--warm)}
+.col-them .label{color:#7A7466}
+.col-them li{border-color:var(--line-2)}
+.col-us{background:var(--navy);color:#fff}
+.col-us .label{color:var(--mint)}
+.col-us li{border-color:#2D4B78}
+
+/* steps */
+.doc-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7A7466;border:1px solid var(--line);padding:8px 12px;border-radius:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:2px solid var(--navy)}
+.steps li{padding:24px 24px 24px 0;display:flex;flex-direction:column;gap:10px}
+.steps .k{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--mint-text)}
+.steps h3{font-size:22px;letter-spacing:-.01em}
+.steps p{font-size:16px;color:var(--muted)}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.case{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case .frame{position:relative;height:200px;background:var(--ph)}
+.case .frame:not(:has(img)){display:none}
+.case .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case .body{padding:24px;display:flex;flex-direction:column;gap:10px}
+.case h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.case p{font-size:15px;color:var(--muted)}
+
+/* pricing */
+.pricing{background:var(--navy);color:#fff}
+.pricing .mono{color:#9FB3CF}
+.pricing a{color:#fff}
+.price-list{border-top:1px solid #2D4B78}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:8px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #2D4B78}
+.price .n{font-size:22px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.price .d{font-size:16px;color:#C8D4E6}
+.price .v{font-size:22px;font-weight:800;text-align:right;white-space:nowrap}
+.tag{background:var(--mint);color:var(--navy-deep);font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:0}
+@media (max-width:760px){.price{grid-template-columns:1fr auto}.price .d{grid-column:1 / -1;grid-row:2}}
+.price-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:40px}
+.price-foot p{color:#C8D4E6}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:center}
+.about-copy{display:flex;flex-direction:column;gap:20px}
+.about-copy p{font-size:18px;line-height:1.65;color:var(--ink-2)}
+.sign{font-size:30px;font-weight:500;font-style:italic;letter-spacing:-.01em}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:900px}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;font-size:20px;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:600;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;font-size:16px;line-height:1.6;color:var(--muted)}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact h2{font-size:clamp(34px,4.5vw,56px);letter-spacing:-.035em;line-height:1.05}
+.contact-copy{display:flex;flex-direction:column;gap:20px}
+.contact-copy .lead{font-size:18px;color:var(--ink-2)}
+.contact-lines{display:flex;flex-direction:column;gap:6px;font-size:17px;font-weight:600}
+.contact-lines a{text-decoration:none}
+form{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input[type=text],input[type=email],textarea{font:inherit;font-size:16px;padding:14px;border:1px solid #C9C1B0;border-radius:6px;background:#fff;color:var(--navy)}
+input:focus,textarea:focus{outline:2px solid var(--mint);outline-offset:1px;border-color:var(--navy)}
+textarea{resize:vertical;min-height:120px}
+.consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:14px;color:var(--muted)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy)}
+.hp{position:absolute;left:-9999px}
+.form-msg{font-size:15px;font-weight:600;min-height:1em}
+.form-msg.ok{color:var(--mint-text)}
+.form-msg.err{color:#B3261E}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted-2)}
+footer a{color:var(--muted-2)}
+@media (max-width:600px){.section{padding:72px 0}.hero{padding:48px 0}.col,form{padding:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Prakticky AI – domov">
+      <svg width="36" height="36" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="18" fill="#16325C"/><path d="M20 44 V16 H33 a9 9 0 0 1 0 18 H20" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="42" cy="44" r="5" fill="#3CCB8A"/></svg>
+      <span class="word">prakticky</span><span class="pill">ai</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otvoriť menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#16325C" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Hlavné menu">
+      <a href="#postup">Ako pracujem</a>
+      <a href="#prax">Z praxe</a>
+      <a href="#cennik">Cenník</a>
+      <a href="#omne">O mne</a>
+      <a href="#kontakt" class="btn btn-primary">Dohodnúť konzultáciu</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="mono">Implementácia AI z praxe · Trenčín · SK / CZ</div>
+      <h1>Nie AI do&nbsp;procesov.<br><span>Vaše procesy do&nbsp;AI.</span></h1>
+      <p class="lead">Nie som IT firma. Som vedúci výrobnej prevádzky, ktorý AI používa každý deň v ostrej práci. Najprv pochopím, ako vaša firma funguje, a potom AI zaškolím ako nového kolegu. Prvý výsledok uvidíte do dvoch týždňov.</p>
+      <div class="cta-row">
+        <a href="#kontakt" class="btn btn-primary">Dohodnúť 30 min konzultáciu zdarma</a>
+        <a href="#cennik" class="btn btn-ghost">Pozrieť cenník</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <div class="frame" data-ph="Sem príde fotka: img/hala.jpg">
+        <img src="img/hala.jpg" alt="Miroslav Balaj vo výrobnej hale pri linke" onerror="this.remove()">
+      </div>
+      <figcaption>Miroslav Balaj · vedúci prevádzky, zakladateľ</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="proof band" aria-label="Výsledky z praxe">
+  <div class="wrap">
+    <div><div class="num">20&nbsp;000&nbsp;€ → 2&nbsp;týždne</div><p>Dodávateľ chcel za softvér na evidenciu linky 20 000 €. S AI som ho postavil sám, hodinu denne.</p></div>
+    <div><div class="num">4 pracoviská</div><p>AI počítače mimo firemnej siete, jedno v každej prevádzke. Firemné dáta zostávajú v bezpečí.</p></div>
+    <div><div class="num">0 poznámok</div><p>Z porady ide nahrávka. AI z nej spíše úlohy a pripraví e-maily pre konkrétnych ľudí.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <div class="mono">01 — Rozdiel</div>
+      <h2>IT firma vám ukáže, čo AI dokáže. Ja vám ukážem, čo urobí u vás.</h2>
+    </div>
+    <div class="compare">
+      <div class="col col-them">
+        <div class="label">Typická IT firma</div>
+        <ul>
+          <li>Prezentácia o možnostiach AI a trendoch</li>
+          <li>Nástroj, ku ktorému sa hľadá využitie</li>
+          <li>Projekt na mesiace, cena podľa hodín</li>
+          <li>Hovorí s IT oddelením</li>
+        </ul>
+      </div>
+      <div class="col col-us">
+        <div class="label">Prakticky AI</div>
+        <ul>
+          <li>Ukážka na vašom dokumente hneď na prvom stretnutí</li>
+          <li>Najprv váš proces, potom AI, ktorá ho zvládne</li>
+          <li>Prvý výsledok do 2 týždňov, pevná cena vopred</li>
+          <li>Hovorí s majiteľom, vedúcim aj človekom z haly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="postup">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head">
+        <div class="mono">02 — Postup</div>
+        <h2>Zaškolíme AI ako nového kolegu.</h2>
+      </div>
+      <div class="doc-tag">PRACOVNÝ POSTUP PA-01 · REV. 1</div>
+    </div>
+    <ol class="steps">
+      <li><div class="k">KROK 1</div><h3>Prejdem sa firmou</h3><p>Pozriem sa, kde ľudia strácajú čas: papiere, tabuľky, e-maily, porady.</p></li>
+      <li><div class="k">KROK 2</div><h3>Spočítam úsporu</h3><p>Ku každej príležitosti dám hodiny a eurá. Začneme tam, kde sa to vráti najskôr.</p></li>
+      <li><div class="k">KROK 3</div><h3>Zaškolím AI</h3><p>AI dostane vaše postupy, dokumenty a pravidlá. Ako nový kolega v prvom týždni.</p></li>
+      <li><div class="k">KROK 4</div><h3>Odovzdám a naučím</h3><p>Vaši ľudia dostanú návod a školenie. Nebudete na mne závislí.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="prax">
+  <div class="wrap">
+    <div class="head">
+      <div class="mono">03 — Z praxe</div>
+      <h2>Nie teória. Veci, ktoré už bežia vo výrobe.</h2>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="frame" data-ph="Fotka: img/linka.jpg"><img src="img/linka.jpg" alt="Nová linka na sudy" onerror="this.remove()"></div>
+        <div class="body"><h3>Manuál v cudzom jazyku → pracovné postupy</h3><p>K novej linke prišiel len manuál od dodávateľa. AI z neho pripravila pracovné a bezpečnostné postupy v slovenčine.</p></div>
+      </article>
+      <article class="case">
+        <div class="frame" data-ph="Fotka: img/evidencia.jpg"><img src="img/evidencia.jpg" alt="Obrazovka evidencie výrobnej linky" onerror="this.remove()"></div>
+        <div class="body"><h3>Vlastná evidencia namiesto softvéru za 20 000 €</h3><p>Zaznamenáva údaje z linky a sama posiela e-maily. Postavená za 2 týždne, hodinu denne.</p></div>
+      </article>
+      <article class="case">
+        <div class="frame" data-ph="Fotka: img/porada.jpg"><img src="img/porada.jpg" alt="Porada v kancelárii prevádzky" onerror="this.remove()"></div>
+        <div class="body"><h3>Porada bez zapisovateľa</h3><p>Nahrávka ide do AI. Výsledkom je jeden e-mail s úlohami a návrhy správ pre konkrétnych ľudí.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="cennik">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head">
+        <div class="mono">04 — Cenník</div>
+        <h2>Pevné ceny. Viete vopred, za čo platíte.</h2>
+      </div>
+      <p style="color:#C8D4E6">Ceny sú bez DPH.</p>
+    </div>
+    <div class="price-list">
+      <div class="price"><div class="n">AI štart workshop</div><div class="d">Pol dňa pre tím do 12 ľudí, ukážky na vašich dátach</div><div class="v">690 €</div></div>
+      <div class="price"><div class="n">AI gramotnosť a smernica</div><div class="d">Školenie podľa AI Act a interná smernica pre firmu</div><div class="v">1 200 €</div></div>
+      <div class="price"><div class="n">AI pracovisko na kľúč</div><div class="d">Počítač mimo firemnej siete, nastavená AI, školenie</div><div class="v">2 900 € + HW</div></div>
+      <div class="price"><div class="n">Pilotný projekt</div><div class="d">Jeden proces zautomatizovaný až do ostrej prevádzky, 4 až 6 týždňov</div><div class="v">od 4 900 €</div></div>
+      <div class="price"><div class="n">Mesačná podpora</div><div class="d">Údržba, nové úlohy a konzultácie</div><div class="v">od 490 € / mes.</div></div>
+    </div>
+    <div class="price-foot">
+      <p>Pomôžem aj so žiadosťou o príspevok na digitalizáciu.</p>
+      <a href="#kontakt" class="btn btn-mint">Nezáväzne sa ozvať</a>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="omne">
+  <div class="wrap">
+    <figure class="photo">
+      <div class="frame" data-ph="Sem príde portrét: img/portret.jpg"><img src="img/portret.jpg" alt="Portrét Miroslava Balaja" onerror="this.remove()"></div>
+    </figure>
+    <div class="about-copy">
+      <div class="mono">05 — Kto som</div>
+      <h2>Miroslav Balaj</h2>
+      <p>Riadim výrobnú prevádzku a robím aj personalistiku a mzdy. Viem, ako vyzerá zmena, ktorej nikto nerozumie, a viem, ako vyzerá zmena, ktorú ľudia prijmú. Preto AI nezačínam technikou, ale ľuďmi a procesmi.</p>
+      <p>Všetko, čo vám ponúknem, som najprv skúsil vo vlastnej prevádzke. Hovorím po slovensky, česky aj poľsky.</p>
+      <div class="sign" aria-hidden="true">Miroslav Balaj</div>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap faq">
+    <div class="head">
+      <div class="mono">06 — Časté otázky</div>
+      <h2>Na čo sa pýtajú riaditelia</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>Uniknú naše dáta?</summary><p>AI pracovisko je mimo vašej firemnej siete a súbory sa doň prenášajú vedome, jeden po druhom. Podpíšeme zmluvu o mlčanlivosti aj spracovateľskú zmluvu podľa GDPR.</p></details>
+      <details><summary>Potrebujeme vlastného IT človeka?</summary><p>Nie. Riešenia staviam tak, aby ich používal aj človek, ktorý s počítačom nerobí každý deň. Vaše IT pozvem na prvé stretnutie, aby malo prehľad.</p></details>
+      <details><summary>Čo od nás vyžaduje AI Act?</summary><p>Firmy, ktoré AI používajú, majú podporovať AI gramotnosť svojich ľudí. Pripravím školenie a internú smernicu, ktorá to pokryje.</p></details>
+      <details><summary>Čo ak to u nás nebude fungovať?</summary><p>Pred pilotom si spolu podpíšeme, čo presne má fungovať a ako to zmeriame. Začíname malým krokom, nie veľkým projektom.</p></details>
+      <details><summary>Robíte aj mimo Trenčianskeho kraja?</summary><p>Áno, na celom Slovensku a v Česku. Prvá konzultácia môže byť aj online.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact-copy">
+      <div class="mono">07 — Kontakt</div>
+      <h2>30 minút. Jedna otázka: kde vaši ľudia strácajú najviac času?</h2>
+      <p class="lead">Konzultácia je zdarma. Ukážem vám AI na vašom dokumente a do 24 hodín pošlem ponuku s pevnou cenou.</p>
+      <div class="contact-lines">
+        <a href="mailto:miroslav@praktickyai.sk">miroslav@praktickyai.sk</a>
+        <a href="tel:+421914365920">+421 914 365 920</a>
+      </div>
+    </div>
+    <form id="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Kľúč získate zdarma na web3forms.com (zadáte e-mail, kam majú chodiť správy) -->
+      <input type="hidden" name="access_key" value="VLOZTE_WEB3FORMS_KLUC">
+      <input type="hidden" name="subject" value="Nový dopyt z praktickyai.sk">
+      <input type="hidden" name="from_name" value="praktickyai.sk">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Meno a priezvisko<input type="text" name="meno" autocomplete="name" required></label>
+      <label>Firma<input type="text" name="firma" autocomplete="organization"></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefón (nepovinné)<input type="text" name="telefon" autocomplete="tel" inputmode="tel"></label>
+      <label>Čo vás najviac zdržuje?<textarea name="sprava" rows="4"></textarea></label>
+      <label class="consent"><input type="checkbox" name="suhlas" required><span>Súhlasím so spracovaním údajov na účel odpovede na dopyt. <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></span></label>
+      <button type="submit" class="btn btn-primary">Odoslať a dohodnúť termín</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Prakticky AI je značka spoločnosti Spirit Family, s. r. o. · IČO 53014707 · Soblahov 934, 913 38 Soblahov · OR OS Trenčín, oddiel Sro, vložka č. 46382/R</div>
+    <div><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Zavrieť menu':'Otvoriť menu');});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var form=document.getElementById('form'), msg=form.querySelector('.form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    msg.className='form-msg';
+    if(!form.checkValidity()){msg.textContent='Vyplňte prosím meno, e-mail a súhlas.';msg.classList.add('err');return;}
+    if(form.access_key.value.indexOf('VLOZTE')===0){
+      var b='Meno: '+form.meno.value+'\nFirma: '+form.firma.value+'\nE-mail: '+form.email.value+'\nTelefón: '+form.telefon.value+'\n\n'+form.sprava.value;
+      location.href='mailto:miroslav@praktickyai.sk?subject='+encodeURIComponent('Dopyt z praktickyai.sk')+'&body='+encodeURIComponent(b);
+      return;
+    }
+    var s=form.querySelector('button[type=submit]');s.disabled=true;msg.textContent='Odosielam…';
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.success){form.reset();msg.textContent='Ďakujem, ozvem sa do 24 hodín.';msg.classList.add('ok');}
+        else{throw 0;}
+      })
+      .catch(function(){msg.textContent='Nepodarilo sa odoslať. Napíšte mi prosím na miroslav@praktickyai.sk.';msg.classList.add('err');})
+      .finally(function(){s.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
