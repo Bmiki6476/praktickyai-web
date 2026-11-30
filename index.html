@@ -27,6 +27,7 @@
   "areaServed": ["SK", "CZ"],
   "founder": {"@type": "Person", "name": "Miroslav Balaj"},
   "email": "miroslav@praktickyai.sk",
+  "sameAs": ["https://www.youtube.com/@praktickyai"],
   "address": {"@type": "PostalAddress", "streetAddress": "Soblahov 934", "postalCode": "913 38", "addressLocality": "Soblahov", "addressCountry": "SK"},
   "parentOrganization": {"@type": "Organization", "name": "Spirit Family, s. r. o.", "taxID": "53014707"},
   "priceRange": "od 690 €"
@@ -187,6 +188,13 @@ textarea{resize:vertical;min-height:120px}
 .form-msg.err{color:#B3261E}
 @media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
 
+.freebie{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.freebie .card{background:var(--navy);color:#fff;border-radius:16px;padding:32px 30px}
+.freebie .card .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.freebie .card .big span{color:var(--mint)}
+.freebie .card p{color:#C8D4E6;margin-top:12px}
+.freebie .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media (max-width:860px){.freebie{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted-2)}
 footer a{color:var(--muted-2)}
@@ -314,6 +322,25 @@ footer a{color:var(--muted-2)}
   </div>
 </section>
 
+<section class="section band" id="zadarmo">
+  <div class="wrap freebie">
+    <div>
+      <div class="mono">Zadarmo</div>
+      <h2>20 zadaní pre AI, ktoré ušetria čas už tento týždeň.</h2>
+      <p class="lead" style="margin-top:16px">Hotové zadania pre ChatGPT, Claude alebo Gemini na e-maily, porady, pracovné postupy, ponuky aj tabuľky z výroby. Skopírujete, doplníte svoje údaje a pošlete. Rovnakú zbierku dostávajú účastníci workshopu.</p>
+      <div class="row">
+        <a href="zbierka-zadani-pre-firmy.pdf" class="btn btn-primary" download>Stiahnuť zbierku (PDF)</a>
+        <a href="https://www.youtube.com/@praktickyai" class="btn btn-ghost" target="_blank" rel="noopener">Videá na YouTube</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="big">Čo je AI a ako ju <span>využiť vo firme</span></div>
+      <p>Prvé video pre úplných začiatočníkov: čo AI zvládne, tri nástroje, ktoré odporúčam, koľko stoja a ako ju naučiť vašich ľudí.</p>
+      <div class="row"><a href="https://www.youtube.com/@praktickyai" class="btn btn-mint" target="_blank" rel="noopener">Pozrieť na YouTube</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="section pricing" id="cennik">
   <div class="wrap">
     <div class="head-row">
@@ -401,7 +428,7 @@ footer a{color:var(--muted-2)}
 <footer>
   <div class="wrap">
     <div>Prakticky AI je značka spoločnosti Spirit Family, s. r. o. · IČO 53014707 · Soblahov 934, 913 38 Soblahov · OR OS Trenčín, oddiel Sro, vložka č. 46382/R</div>
-    <div><a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></div>
+    <div><a href="https://www.youtube.com/@praktickyai" target="_blank" rel="noopener">YouTube</a> · <a href="zbierka-zadani-pre-firmy.pdf" download>Zbierka zadaní (PDF)</a> · <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></div>
   </div>
 </footer>
 
