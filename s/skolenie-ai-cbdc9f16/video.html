@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head><meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Video – Bezpečné používanie AI v BUDIŠ a. s.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --navy:#211f5e; --blue:#407dc9; --blue-l:#e8f0fb; --ink:#1c1b3a; --muted:#5d6080;
+  --bg:#f5f8fc; --line:#dbe3f0;
+  --green:#23935a; --green-l:#e3f4ea; --orange:#e9821a; --orange-l:#fdf0e1; --red:#d23b3b; --red-l:#fbe6e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d0c26;overflow:hidden}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+#wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.disp{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+
+/* pozadie */
+.bgdrop{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+#chrome-top{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 96px;z-index:5}
+#chrome-top img{height:72px}
+.pill{font-size:26px;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 30px}
+#prog{position:absolute;left:0;bottom:0;height:10px;width:0;background:linear-gradient(90deg,var(--navy),var(--blue));z-index:6}
+#sub{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:1560px;text-align:center;font-size:38px;line-height:1.3;color:#fff;background:rgba(20,19,60,.86);padding:14px 30px;border-radius:14px;z-index:7;display:none}
+
+.scene{position:absolute;inset:0;opacity:0}
+.content{position:absolute;left:150px;right:150px;top:170px;bottom:140px}
+h2.n{font-size:78px;font-weight:700;color:var(--navy);letter-spacing:-.5px;line-height:1.12;margin-bottom:46px;padding-top:8px}
+.a{will-change:opacity,transform}
+.pata{position:relative;margin-top:44px;font-size:36px;font-weight:600;color:var(--navy);background:var(--blue-l);border-left:12px solid var(--blue);border-radius:14px;padding:24px 34px}
+.pata.zel{background:var(--green-l);border-color:var(--green)}
+.pata.cer{background:var(--red-l);border-color:var(--red);color:#7a1717}
+.pata.ora{background:var(--orange-l);border-color:var(--orange)}
+
+/* titul */
+.t-num{position:absolute;right:110px;bottom:70px;font-size:400px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:5px rgba(64,125,201,.28)}
+.t-box{position:absolute;left:150px;top:300px;width:1300px}
+.t-kicker{font-size:34px;font-weight:700;color:var(--blue);letter-spacing:3px;text-transform:uppercase;margin-bottom:26px}
+.t-h{font-size:104px;text-wrap:balance;font-weight:800;color:var(--navy);line-height:1.08;letter-spacing:-1px;padding-top:10px}
+.t-sub{font-size:46px;color:var(--muted);margin-top:30px;line-height:1.3}
+.t-course{position:absolute;left:150px;bottom:110px;max-width:1120px;font-size:30px;line-height:1.5;color:var(--muted)}
+.t-course b{color:var(--navy)}
+
+/* chipy */
+.big{font-size:56px;line-height:1.3;font-weight:600;color:var(--ink);max-width:1500px}
+.chips{display:flex;flex-wrap:wrap;gap:24px;margin-top:56px}
+.chip{font-size:40px;font-weight:600;padding:18px 40px;border-radius:999px;background:#fff;border:3px solid var(--blue);color:var(--navy)}
+.chip.s{font-size:32px;padding:14px 30px;border-width:2px}
+
+/* predikcia */
+.pred-veta{font-size:76px;font-weight:600;color:var(--navy);margin:10px 0 60px}
+.caret{display:inline-block;width:6px;height:72px;background:var(--blue);vertical-align:-10px;margin-left:8px}
+.bar{display:flex;align-items:center;gap:30px;margin-bottom:30px}
+.bar .w{width:260px;font-size:44px;font-weight:600;text-align:right}
+.bar .track{flex:0 0 1000px;height:62px;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#6fa3e0)}
+.bar .pc{font-size:40px;font-weight:700;color:var(--navy);width:140px}
+.ilu{font-size:24px;color:var(--muted);margin-top:-6px}
+
+/* chat */
+.bub{max-width:1250px;font-size:42px;line-height:1.35;padding:30px 40px;border-radius:28px;margin-bottom:34px;position:relative}
+.bub.u{margin-left:auto;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.bub.ai{background:#fff;border:2px solid var(--line);border-bottom-left-radius:6px}
+.bub .who{font-size:26px;font-weight:700;opacity:.7;margin-bottom:8px;display:block}
+.stamp{position:absolute;right:-40px;bottom:-50px;font-size:58px;font-weight:900;color:var(--blue);border:8px solid var(--blue);border-radius:16px;padding:6px 26px;transform:rotate(-10deg);letter-spacing:3px;background:rgba(255,255,255,.85)}
+
+/* zoznamy */
+.row{display:flex;align-items:flex-start;gap:30px;margin-bottom:36px}
+.ic{flex:0 0 74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff;background:var(--blue)}
+.ic.x{background:var(--red)}
+.ic.ok{background:var(--green)}
+.ic svg{width:40px;height:40px}
+.row .tx{font-size:48px;line-height:1.3;padding-top:6px}
+.dense .row{margin-bottom:24px} .dense .row .tx{font-size:42px}
+.row .tx b{color:var(--navy)}
+.row .tx span{color:var(--muted)}
+
+/* karty */
+.cards{display:flex;gap:56px}
+.card{flex:1;background:#fff;border-radius:26px;border:2px solid var(--line);padding:44px 50px;border-top:16px solid var(--blue);min-height:360px}
+.card h3{font-size:52px;font-weight:700;color:var(--navy);margin-bottom:28px;line-height:1.15}
+.card li{list-style:none;font-size:44px;line-height:1.3;margin-bottom:18px;padding-left:56px;position:relative}
+.card li:before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:currentColor;opacity:.18}
+.card.modra{border-top-color:var(--blue)}
+.card.tmava{border-top-color:var(--navy);background:var(--navy)} .card.tmava h3,.card.tmava li{color:#fff}
+.card.cervena{border-top-color:var(--red)} .card.cervena h3{color:#a32424}
+.card.zelena{border-top-color:var(--green)} .card.zelena h3{color:#16683f}
+.card.oranzova{border-top-color:var(--orange)} .card.oranzova h3{color:#9a520a}
+
+/* tabulka */
+table.tb{width:100%;border-collapse:separate;border-spacing:0 18px;font-size:38px}
+.tb th{text-align:left;font-size:28px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;padding:0 30px}
+.tb td{background:#fff;padding:30px;line-height:1.3;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.tb td:first-child{border-left:16px solid var(--blue);border-radius:16px 0 0 16px;font-weight:600;color:var(--navy);width:42%}
+.tb td:last-child{border-right:2px solid var(--line);border-radius:0 16px 16px 0;font-weight:700}
+.tb tr.zelena td:first-child{border-left-color:var(--green)} .tb tr.zelena td:last-child{color:var(--green)}
+.tb tr.oranzova td:first-child{border-left-color:var(--orange)} .tb tr.oranzova td:last-child{color:#b5600b}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:30px}
+.node{flex:1;background:#fff;border:2px solid var(--line);border-radius:22px;padding:40px 30px;font-size:40px;line-height:1.3;font-weight:600;color:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;min-height:300px}
+.node .k{display:flex;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:var(--blue-l);align-items:center;justify-content:center;font-size:32px;color:var(--blue);font-weight:800}
+.node .stag{display:inline-block;margin-top:20px;font-size:24px;font-weight:800;color:#fff;padding:5px 16px;border-radius:8px}
+.arr{flex:0 0 70px;display:flex;align-items:center;justify-content:center}
+.arr svg{width:50px;height:50px}
+
+/* semafor */
+.sem{position:absolute;left:0;top:0;width:250px;height:690px;background:#1d1c3f;border-radius:44px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:30px 0}
+.lamp{width:170px;height:170px;border-radius:50%;background:#3a3960}
+.semr{position:absolute;left:340px;right:0;top:0}
+.sem-t{font-size:84px;font-weight:800;letter-spacing:-.5px;padding-top:12px;line-height:1.1}
+.sem-co{font-size:46px;margin:22px 0 24px;color:var(--ink)}
+.sem-kam{display:inline-block;font-size:40px;font-weight:700;color:#fff;padding:14px 34px;border-radius:14px;margin-bottom:40px}
+.sem-pr{display:flex;flex-wrap:wrap;gap:18px}
+.sem-pr.many .chip.s{font-size:29px;padding:11px 24px}
+
+/* anon */
+.anbox{background:#fff;border:2px solid var(--line);border-radius:20px;padding:30px 40px;font-size:42px;line-height:1.45;margin-bottom:26px;position:relative}
+.anbox .lab{position:absolute;left:40px;top:-22px;font-size:24px;font-weight:800;letter-spacing:2px;color:#fff;background:var(--muted);padding:4px 16px;border-radius:8px}
+.anbox.po .lab{background:var(--green)}
+.mk{position:relative;border-radius:6px;padding:0 4px}
+.mk.p{background:var(--red-l)}
+.mk .st{position:absolute;left:0;top:52%;height:5px;background:var(--red);width:0}
+.mk.n{background:var(--green-l);color:#14603a;font-weight:600}
+.anrules{display:grid;grid-template-columns:1fr 1fr;gap:6px 50px;margin-top:34px}
+.anrules .row{margin-bottom:14px}
+.anrules .row .tx{font-size:34px}
+.anrules .ic{flex-basis:56px;height:56px;font-size:28px}
+
+/* prompt */
+.pgrid{display:flex;gap:60px}
+.parts{flex:0 0 640px}
+.part{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:600;margin-bottom:30px;line-height:1.25}
+.part .ic{flex-basis:66px;height:66px;font-size:34px}
+.pbox{flex:1;background:#fff;border:2px solid var(--line);border-radius:26px;padding:40px 44px;font-size:42px;line-height:1.5;min-height:520px;box-shadow:0 20px 50px rgba(33,31,94,.08)}
+.pbox .ph{font-size:26px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.seg{border-radius:6px;padding:2px 0}
+.c0{background:#e6efff}.c1{background:#e3f4ea}.c2{background:#fdf0e1}.c3{background:#f1e8fb}
+.k0{background:#407dc9}.k1{background:#23935a}.k2{background:#e9821a}.k3{background:#8a55c4}
+
+/* priklad */
+.ex{display:flex;align-items:stretch;margin-top:20px}
+.ex .node{min-height:330px;font-size:40px}
+.tag{display:inline-block;font-size:30px;font-weight:700;color:#fff;padding:8px 24px;border-radius:10px;vertical-align:middle;margin-left:24px;position:relative;top:-10px}
+.tag.zelena{background:var(--green)} .tag.oranzova{background:var(--orange)} .tag.cervena{background:var(--red)}
+
+/* kontakty */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.kc{background:#fff;border:2px solid var(--line);border-left:14px solid var(--blue);border-radius:20px;padding:36px 44px}
+.kc b{display:block;font-size:44px;color:var(--navy);margin-bottom:10px}
+.kc span{font-size:36px;color:var(--muted)}
+
+/* zapamataj */
+.zap{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,#33318a 0,var(--navy) 55%,#15143f 100%);color:#fff;z-index:4}
+.zap .lbl{position:absolute;left:180px;top:300px;font-size:46px;font-weight:800;color:#8fb8ef;letter-spacing:4px;text-transform:uppercase}
+.zap .q{position:absolute;left:180px;right:220px;top:400px;font-size:84px;font-weight:700;line-height:1.22;padding-top:10px}
+.zap .w{display:inline-block;margin-right:.26em}
+.zap .bar2{position:absolute;left:180px;top:270px;width:120px;height:10px;background:var(--blue);border-radius:5px}
+.zap img{position:absolute;left:180px;bottom:110px;height:70px;opacity:.9}
+.zap .sm12{position:absolute;right:150px;bottom:126px;font-size:28px;color:#aab6dd}
+
+/* ovládanie */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:20;font:15px "Segoe UI",sans-serif;color:#fff;transition:opacity .3s}
+#ui button{background:rgba(255,255,255,.14);border:0;color:#fff;font:600 15px "Segoe UI",sans-serif;padding:9px 14px;border-radius:8px;cursor:pointer}
+#ui button:hover{background:rgba(255,255,255,.28)}
+#ui button.on{background:#407dc9}
+#ui .sp{flex:1}
+#seek{flex:1;accent-color:#407dc9}
+#big{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;background:rgba(13,12,38,.45);cursor:pointer}
+#big div{background:#fff;color:#211f5e;font:700 26px "Segoe UI",sans-serif;padding:22px 44px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+body.obs #ui{display:none} body.obs{cursor:none}
+body.export #ui, body.export #big{display:none}
+body.idle #ui{opacity:0}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="bgdrop" style="width:900px;height:900px;right:-300px;top:-380px;background:radial-gradient(circle,#dce8f8,transparent 70%)"></div>
+  <div class="bgdrop" style="width:700px;height:700px;left:-300px;bottom:-360px;background:radial-gradient(circle,#e4e3f4,transparent 70%)"></div>
+  <div id="chrome-top"><img src="assets/logo_budis.png" alt="Budiš a. s."><div class="pill" id="pill"></div></div>
+  <div id="scenes"></div>
+  <div id="sub"></div>
+  <div id="prog"></div>
+</div></div>
+<div id="ui">
+  <button id="bPlay">▶ Prehrať</button>
+  <button id="bPrev" title="Predchádzajúca snímka">⏮</button>
+  <button id="bNext" title="Ďalšia snímka">⏭</button>
+  <input id="seek" type="range" min="0" max="1000" value="0">
+  <span id="time">0:00 / 0:00</span>
+  <button id="bSub" title="Titulky">Titulky</button>
+  <button id="bFs" title="Celá obrazovka">⛶</button>
+</div>
+<div id="big"><div>▶ Spustiť video</div></div>
+<audio id="aud" preload="auto"></audio>
+<script src="obsah.js"></script>
+<script>
+(function(){
+const Q = new URLSearchParams(window.VIDEO_PARAMS || location.search);
+const MI = Math.max(1, Math.min(5, parseInt(Q.get('m')||'1',10)));
+const MODE_OBS = Q.has('obs'), MODE_EXPORT = Q.has('export'), EMBED = Q.has('embed');
+if (MODE_OBS) document.body.classList.add('obs');
+if (MODE_EXPORT) document.body.classList.add('export');
+const MOD = OBSAH.moduly[MI-1];
+const CPS = 12.9, GAP = 0.6;
+document.title = 'Modul ' + MI + ' – ' + MOD.nazov;
+document.getElementById('pill').textContent = 'Modul ' + MI + ' z 5 · ' + MOD.nazov;
+
+/* ---------- pomocné ---------- */
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/SM-(\d)/g,'SM\u2011$1');
+const clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = (x) => 1 - Math.pow(1 - x, 3);
+const SV_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const SV_X = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const SV_ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="#407dc9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const FAR = {zelena:'var(--green)', oranzova:'var(--orange)', cervena:'var(--red)'};
+const FARL = {zelena:'#e3f4ea', oranzova:'#fdf0e1', cervena:'#fbe6e6'};
+const FART = {zelena:'#16683f', oranzova:'#9a520a', cervena:'#a32424'};
+
+/* ---------- časovanie ---------- */
+let durs = MOD.sceny.map((s, i) => {
+  let d = s.text.length / CPS + GAP;
+  if (s.typ === 'titul') d = Math.max(d, 6);
+  if (s.typ === 'zapamataj') d += 2.5;
+  return d;
+});
+let AUDIO = null;
+function applyAudioTiming(T){
+  // T.dlzky = dĺžky jednotlivých scén v nahratom audiu (vrátane pauzy za scénou)
+  if (!T || !T.dlzky || T.dlzky.length !== MOD.sceny.length) return false;
+  durs = T.dlzky.slice();
+  durs[durs.length-1] += 2.5; // podržať „Zapamätaj si“ po dohovorení
+  AUDIO = T; return true;
+}
+let starts = [], TOTAL = 0;
+function recompute(){ starts = []; let a = 0; for (const d of durs){ starts.push(a); a += d; } TOTAL = a; }
+
+/* ---------- stavba scén ---------- */
+const scenesEl = document.getElementById('scenes');
+const S = []; // {el, anims:[{el, at, kind, ...}], i}
+function A(list, el, at, kind, extra){ el.classList.add('a'); list.push(Object.assign({el, at, kind: kind||'fade'}, extra||{})); return el; }
+
+function spread(n, d, from, to){ // rovnomerné rozloženie n prvkov v rozsahu scény
+  const out = []; for (let k=0;k<n;k++) out.push(d*(from + (to-from) * (n===1?0:k/(n-1)))); return out;
+}
+
+function build(sc, i, d){
+  const el = $('<div class="scene"></div>');
+  const an = [];
+  const content = $('<div class="content"></div>');
+  const head = (txt) => { if (!txt) return; const h = $('<h2 class="n disp">'+esc(txt)+'</h2>'); content.appendChild(h); A(an, h, 0.15); };
+  const pata = (txt, cls, at) => { if (!txt) return; const p = $('<div class="pata '+(cls||'')+'">'+esc(txt)+'</div>'); content.appendChild(p); A(an, p, at); };
+
+  switch (sc.typ){
+  case 'titul': {
+    el.appendChild($('<div class="t-num disp">0'+MI+'</div>'));
+    const box = $('<div class="t-box"></div>');
+    box.appendChild(A(an, $('<div class="t-kicker">Modul '+MI+' z 5</div>'), 0.2));
+    box.appendChild(A(an, $('<div class="t-h disp">'+esc(MOD.nazov)+'</div>'), 0.45));
+    box.appendChild(A(an, $('<div class="t-sub">'+esc(MOD.podnadpis)+'</div>'), 0.8));
+    el.appendChild(box);
+    el.appendChild(A(an, $('<div class="t-course"><b>'+esc(OBSAH.nazov)+'</b> · interné školenie podľa smernice SM-12'+(hasAudio && OBSAH.oznacenie_hlasu ? '<br>'+esc(OBSAH.oznacenie_hlasu) : '')+'</div>'), 1.1));
+    an.push({el: el.querySelector('.t-num'), at: 0, kind: 'drift'});
+    break; }
+  case 'chipy': {
+    head(sc.nadpis);
+    const v = $('<div class="big">'+esc(sc.veta)+'</div>'); content.appendChild(v); A(an, v, 0.5);
+    const ch = $('<div class="chips"></div>'); content.appendChild(ch);
+    spread(sc.chipy.length, d, 0.32, 0.6).forEach((t,k)=>{ ch.appendChild(A(an, $('<div class="chip">'+esc(sc.chipy[k])+'</div>'), t, 'pop')); });
+    pata(sc.pata, '', d*0.72);
+    break; }
+  case 'predikcia': {
+    head(sc.nadpis);
+    const v = $('<div class="pred-veta disp">'+esc(sc.veta)+'<span class="caret"></span></div>'); content.appendChild(v); A(an, v, 0.4);
+    an.push({el: v.querySelector('.caret'), at: 0, kind: 'blink'});
+    spread(sc.moznosti.length, d, 0.22, 0.42).forEach((t,k)=>{
+      const [w,pc] = sc.moznosti[k];
+      const b = $('<div class="bar"><div class="w">'+esc(w)+'</div><div class="track"><div class="fill"></div></div><div class="pc">'+pc+' %</div></div>');
+      content.appendChild(b); A(an, b, t);
+      an.push({el: b.querySelector('.fill'), at: t+0.2, kind: 'width', to: pc, dur: 1.2});
+    });
+    const il = $('<div class="ilu">Ilustračný príklad – čísla nie sú skutočné.</div>'); content.appendChild(il); A(an, il, d*0.45);
+    pata(sc.pata, '', d*0.7);
+    break; }
+  case 'chat': {
+    head(sc.nadpis);
+    const u = $('<div class="bub u"><span class="who">Používateľ</span>'+esc(sc.otazka)+'</div>'); content.appendChild(u); A(an, u, 0.6);
+    const ai = $('<div class="bub ai"><span class="who">AI</span><span class="ty"></span></div>'); content.appendChild(ai); A(an, ai, d*0.12);
+    an.push({el: ai.querySelector('.ty'), at: d*0.12+0.3, kind: 'type', text: sc.odpoved, dur: d*0.28});
+    const st = $('<div class="stamp disp">'+esc(sc.peciatka)+'</div>'); ai.appendChild(st); A(an, st, d*0.48, 'stamp');
+    const il = $('<div class="ilu" style="margin-top:40px">Ilustračná odpoveď – takto môže vyzerať halucinácia.</div>'); content.appendChild(il); A(an, il, d*0.5);
+    pata(sc.pata, '', d*0.58);
+    break; }
+  case 'kontrola': {
+    head(sc.nadpis);
+    spread(sc.polozky.length, d, 0.14, 0.84).forEach((t,k)=>{
+      const [a,b] = sc.polozky[k];
+      const r = $('<div class="row"><div class="ic ok">'+SV_OK+'</div><div class="tx"><b>'+esc(a)+'</b> <span>– '+esc(b)+'</span></div></div>');
+      content.appendChild(r); A(an, r, t);
+      an.push({el: r.querySelector('.ic'), at: t+0.25, kind: 'pop'});
+    });
+    break; }
+  case 'dva': {
+    head(sc.nadpis);
+    const cs = $('<div class="cards"></div>'); content.appendChild(cs);
+    const times = [0.6, d*0.38];
+    sc.karty.forEach((k,j)=>{
+      const c = $('<div class="card '+k.farba+'"><h3 class="disp">'+esc(k.titul)+'</h3><ul></ul></div>');
+      cs.appendChild(c); A(an, c, times[j], 'rise');
+      k.body.forEach((b,bi)=>{ const li = $('<li>'+esc(b)+'</li>'); c.querySelector('ul').appendChild(li); A(an, li, times[j]+0.5+bi*0.9); });
+    });
+    pata(sc.pata, '', d*0.74);
+    break; }
+  case 'tabulka': {
+    head(sc.nadpis);
+    const t = $('<table class="tb"><thead><tr></tr></thead><tbody></tbody></table>'); content.appendChild(t);
+    sc.hlavicka.forEach(h=> t.querySelector('tr').appendChild($('<th>'+esc(h)+'</th>')));
+    A(an, t.querySelector('thead'), 0.5);
+    const tt = [d*0.12, d*0.48];
+    sc.riadky.forEach((r,j)=>{
+      const tr = document.createElement('tr'); tr.className = sc.farby[j];
+      r.forEach(c=> tr.appendChild($('<td>'+esc(c)+'</td>')));
+      t.querySelector('tbody').appendChild(tr); A(an, tr, tt[j]);
+    });
+    pata(sc.pata, '', d*0.82);
+    break; }
+  case 'body': {
+    head(sc.nadpis);
+    const n = sc.body.length;
+    if (n >= 4 && sc.pata) content.classList.add('dense');
+    spread(n, d, 0.1, sc.pata ? 0.66 : 0.78).forEach((t,k)=>{
+      const ic = sc.zakaz ? '<div class="ic x">'+SV_X+'</div>' : '<div class="ic">'+(k+1)+'</div>';
+      const r = $('<div class="row">'+ic+'<div class="tx">'+esc(sc.body[k])+'</div></div>');
+      content.appendChild(r); A(an, r, t);
+    });
+    pata(sc.pata, sc.zakaz ? 'ora' : '', d*0.84);
+    break; }
+  case 'flow': {
+    head(sc.nadpis);
+    const f = $('<div class="flow"></div>'); content.appendChild(f);
+    spread(sc.uzly.length, d, 0.06, 0.74).forEach((t,k)=>{
+      if (k){ const ar = $('<div class="arr">'+SV_ARR+'</div>'); f.appendChild(ar); A(an, ar, t-0.2); }
+      const nd = $('<div class="node"><div><span class="k">'+(k+1)+'</span>'+esc(sc.uzly[k])+'</div></div>'); f.appendChild(nd); A(an, nd, t, 'rise');
+    });
+    pata(sc.pata, 'zel', d*0.84);
+    break; }
+  case 'semafor': {
+    const order = ['cervena','oranzova','zelena'];
+    const sem = $('<div class="sem"></div>');
+    order.forEach(f=>{ const l = $('<div class="lamp"></div>'); sem.appendChild(l); if (f===sc.farba) an.push({el:l, at:0.3, kind:'lamp', color: FAR[f]}); });
+    content.appendChild(sem); A(an, sem, 0, 'fade');
+    const r = $('<div class="semr"></div>'); content.appendChild(r);
+    r.appendChild(A(an, $('<div class="sem-t disp" style="color:'+FART[sc.farba]+'">'+esc(sc.titul)+'</div>'), 0.4));
+    r.appendChild(A(an, $('<div class="sem-co">'+esc(sc.co)+'</div>'), 1.0));
+    r.appendChild(A(an, $('<div class="sem-kam" style="background:'+FAR[sc.farba]+'">'+esc(sc.kam)+'</div>'), 1.6));
+    const pr = $('<div class="sem-pr' + (sc.priklady.length > 7 ? ' many' : '') + '"></div>'); r.appendChild(pr);
+    spread(sc.priklady.length, d, 0.18, sc.pata ? 0.6 : 0.72).forEach((t,k)=>{
+      pr.appendChild(A(an, $('<div class="chip s" style="border-color:'+FAR[sc.farba]+';background:'+FARL[sc.farba]+'">'+esc(sc.priklady[k])+'</div>'), t, 'pop'));
+    });
+    if (sc.pata){ const p = $('<div class="pata cer">'+esc(sc.pata)+'</div>'); r.appendChild(p); A(an, p, d*0.74); }
+    break; }
+  case 'anon': {
+    head(sc.nadpis);
+    const mark = (txt, list, cls) => { let h = esc(txt); list.forEach(m=>{ h = h.replace(esc(m), '<span class="mk '+cls+'">'+esc(m)+(cls==='p'?'<span class="st"></span>':'')+'</span>'); }); return h; };
+    const p1 = $('<div class="anbox"><span class="lab">PRED</span>'+mark(sc.pred, sc.pred_oznac, 'p')+'</div>'); content.appendChild(p1); A(an, p1, 0.4);
+    p1.querySelectorAll('.st').forEach((s,k)=> an.push({el:s, at: d*0.16 + k*0.5, kind:'strike'}));
+    const p2 = $('<div class="anbox po"><span class="lab">PO</span>'+mark(sc.po, sc.po_oznac, 'n')+'</div>'); content.appendChild(p2); A(an, p2, d*0.3, 'rise');
+    const rr = $('<div class="anrules"></div>'); content.appendChild(rr);
+    spread(sc.body.length, d, 0.4, 0.8).forEach((t,k)=>{
+      rr.appendChild(A(an, $('<div class="row"><div class="ic ok">'+SV_OK+'</div><div class="tx">'+esc(sc.body[k])+'</div></div>'), t));
+    });
+    break; }
+  case 'prompt': {
+    head(sc.nadpis);
+    const g = $('<div class="pgrid"><div class="parts"></div><div class="pbox"><div class="ph">Zadanie pre AI</div><div class="pt"></div></div></div>'); content.appendChild(g);
+    spread(sc.casti.length, d, 0.08, 0.4).forEach((t,k)=>{
+      g.querySelector('.parts').appendChild(A(an, $('<div class="part"><div class="ic k'+k+'">'+(k+1)+'</div><div>'+esc(sc.casti[k])+'</div></div>'), t));
+    });
+    A(an, g.querySelector('.pbox'), d*0.42, 'rise');
+    an.push({el: g.querySelector('.pt'), at: d*0.46, kind: 'typeseg', segs: sc.prompt, dur: d*0.34});
+    break; }
+  case 'priklad': {
+    const TAGN = {zelena:'ZELENÁ',oranzova:'ORANŽOVÁ',cervena:'ČERVENÁ'};
+    const h = $('<h2 class="n disp">'+esc(sc.nadpis)+(sc.farba ? '<span class="tag '+sc.farba+'">'+TAGN[sc.farba]+'</span>' : '')+'</h2>');
+    content.appendChild(h); A(an, h, 0.15);
+    const f = $('<div class="flow ex"></div>'); content.appendChild(f);
+    spread(sc.kroky.length, d, 0.08, 0.66).forEach((t,k)=>{
+      if (k){ const ar = $('<div class="arr">'+SV_ARR+'</div>'); f.appendChild(ar); A(an, ar, t-0.2); }
+      const kr = Array.isArray(sc.kroky[k]) ? sc.kroky[k] : [sc.kroky[k], null];
+      const stg = kr[1] ? '<br><span class="stag" style="background:'+FAR[kr[1]]+'">'+TAGN[kr[1]]+'</span>' : '';
+      f.appendChild(A(an, $('<div class="node"><div><span class="k">'+(k+1)+'</span>'+esc(kr[0])+stg+'</div></div>'), t, 'rise'));
+    });
+    pata(sc.pata, sc.farba==='cervena'?'cer':sc.farba==='zelena'?'zel':sc.farba==='oranzova'?'ora':'', d*0.8);
+    break; }
+  case 'kroky': {
+    head(sc.nadpis);
+    spread(sc.kroky.length, d, 0.06, 0.7).forEach((t,k)=>{
+      const r = $('<div class="row"><div class="ic" style="background:var(--navy)">'+(k+1)+'</div><div class="tx"><b>'+esc(sc.kroky[k])+'</b></div></div>');
+      content.appendChild(r); A(an, r, t);
+    });
+    pata(sc.pata, 'cer', d*0.84);
+    break; }
+  case 'kontakty': {
+    head(sc.nadpis);
+    const g = $('<div class="kgrid"></div>'); content.appendChild(g);
+    spread(OBSAH.kontakty.length, d, 0.05, 0.4).forEach((t,k)=>{
+      const [a,b] = OBSAH.kontakty[k];
+      g.appendChild(A(an, $('<div class="kc"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>'), t, 'rise'));
+    });
+    break; }
+  case 'zapamataj': {
+    const z = $('<div class="zap"><div class="bar2"></div><div class="lbl">Zapamätaj si:</div><div class="q disp"></div><img src="assets/logo_budis_biele.png" alt=""><div class="sm12">SM-12 · '+esc(OBSAH.nazov)+'</div></div>');
+    const words = MOD.zapamataj.split(' ');
+    const q = z.querySelector('.q');
+    const sp = spread(words.length, d - 2.5, 0.12, 0.62);
+    words.forEach((w,k)=>{ const s = $('<span class="w">'+esc(w)+'</span>'); q.appendChild(s); A(an, s, sp[k] + 0.6, 'rise'); });
+    A(an, z.querySelector('.lbl'), 0.3); A(an, z.querySelector('.bar2'), 0.15, 'grow');
+    el.appendChild(z);
+    break; }
+  }
+  if (sc.typ !== 'titul' && sc.typ !== 'zapamataj') el.appendChild(content);
+  scenesEl.appendChild(el);
+  return {el, an, i, zap: sc.typ === 'zapamataj'};
+}
+
+/* ---------- vykreslenie v čase t ---------- */
+function renderAnim(a, ts){
+  const x = clamp((ts - a.at) / 0.55), e = ease(x), s = a.el.style;
+  switch (a.kind){
+    case 'fade': s.opacity = e; s.transform = 'translateY(' + ((1-e)*28) + 'px)'; break;
+    case 'rise': s.opacity = e; s.transform = 'translateY(' + ((1-e)*60) + 'px)'; break;
+    case 'pop':  s.opacity = e; s.transform = 'scale(' + (0.7 + 0.3*ease(clamp((ts - a.at)/0.4))) + ')'; break;
+    case 'stamp': { const k = clamp((ts - a.at)/0.35); s.opacity = k; s.transform = 'rotate(-10deg) scale(' + (2.2 - 1.2*ease(k)) + ')'; break; }
+    case 'grow': s.opacity = 1; s.transform = 'scaleX(' + e + ')'; s.transformOrigin = 'left'; break;
+    case 'width': { const k = ease(clamp((ts - a.at) / a.dur)); s.width = (k * a.to) + '%'; break; }
+    case 'strike': { const k = ease(clamp((ts - a.at)/0.4)); s.width = (k*100) + '%'; break; }
+    case 'lamp': { const k = clamp((ts - a.at)/0.4); s.background = k > 0 ? a.color : ''; s.opacity = 0.35 + 0.65*k; s.boxShadow = k>0 ? '0 0 ' + (70*k) + 'px ' + a.color : 'none'; break; }
+    case 'blink': s.opacity = (Math.floor(ts*2) % 2) ? 0.15 : 1; break;
+    case 'drift': s.transform = 'translateX(' + (-ts*6) + 'px)'; break;
+    case 'type': { const k = clamp((ts - a.at)/a.dur); const n = Math.round(a.text.length * k); a.el.textContent = a.text.slice(0, n); break; }
+    case 'typeseg': {
+      const tot = a.segs.reduce((q,g)=>q+g[0].length,0); let n = Math.round(tot * clamp((ts - a.at)/a.dur)); let h = '';
+      for (const [txt,ci] of a.segs){ if (n<=0) break; const part = txt.slice(0, n); n -= txt.length; h += '<span class="seg c'+ci+'">'+esc(part)+'</span>'; }
+      if (a._h !== h){ a.el.innerHTML = h; a._h = h; } break; }
+  }
+}
+let curScene = -1;
+const subEl = document.getElementById('sub'), progEl = document.getElementById('prog');
+let subsOn = false;
+const sentCache = {};
+function sentences(i){
+  if (sentCache[i]) return sentCache[i];
+  const t = MOD.sceny[i].text; const parts = t.match(/[^.!?]+[.!?]+["“”]?\s*/g) || [t];
+  let acc = 0; const L = t.length; const out = parts.map(p=>{ const o = {txt:p.trim(), a: acc/L}; acc += p.length; o.b = acc/L; return o; });
+  return sentCache[i] = out;
+}
+function render(t){
+  let i = 0; while (i < starts.length-1 && t >= starts[i+1]) i++;
+  for (const sc of S){
+    const st = starts[sc.i], en = st + durs[sc.i];
+    let op = 0;
+    if (sc.i === i) op = clamp((t - st)/0.45);
+    else if (sc.i === i-1) op = 1 - clamp((t - en)/0.45);
+    sc.el.style.opacity = op;
+    sc.el.style.visibility = op > 0 ? 'visible' : 'hidden';
+    if (op > 0){ const ts = t - st; for (const a of sc.an) renderAnim(a, ts); }
+  }
+  // horná lišta schovaná pri „Zapamätaj si“
+  document.getElementById('chrome-top').style.opacity = S[i].zap ? 1 - clamp((t - starts[i])/0.45) : 1;
+  progEl.style.width = (clamp(t / TOTAL) * 100) + '%';
+  // titulky
+  if (subsOn){
+    const sp = (durs[i] - (i === durs.length-1 ? 2.5 : 0)) - GAP; const rel = (t - starts[i]) / Math.max(sp, 0.1);
+    const s = sentences(i).find(o => rel >= o.a && rel < o.b);
+    if (s && rel < 1){ subEl.style.display = 'block'; if (subEl.textContent !== s.txt) subEl.textContent = s.txt; }
+    else subEl.style.display = 'none';
+  } else subEl.style.display = 'none';
+  if (i !== curScene) curScene = i;
+}
+
+/* ---------- prehrávanie ---------- */
+const aud = document.getElementById('aud');
+let hasAudio = false, playing = false, t0 = 0, tBase = 0, ended = false, maxSeen = 0;
+const LOCK = EMBED && !Q.has('volne'); // v e-learningu sa nedá preskočiť dopredu za už videné
+function now(){
+  if (hasAudio) return aud.currentTime;
+  return playing ? tBase + (performance.now() - t0)/1000 : tBase;
+}
+function play(){
+  if (ended){ seekTo(0); ended = false; }
+  playing = true; document.getElementById('big').style.display = 'none';
+  if (hasAudio) aud.play(); else t0 = performance.now();
+  document.getElementById('bPlay').textContent = '❚❚ Pauza';
+}
+function pause(){
+  if (!hasAudio) tBase = now();
+  playing = false; if (hasAudio) aud.pause();
+  document.getElementById('bPlay').textContent = '▶ Prehrať';
+}
+function seekTo(t){
+  t = Math.max(0, Math.min(TOTAL, t));
+  if (LOCK) t = Math.min(t, maxSeen);
+  if (hasAudio) aud.currentTime = Math.min(t, aud.duration || t); else { tBase = t; t0 = performance.now(); }
+  render(t);
+}
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function finish(){
+  ended = true; pause(); render(TOTAL - 0.001);
+  try { parent.postMessage({typ:'budis-video-koniec', modul: MI}, '*'); } catch(e){}
+  if (!MODE_OBS) { const b = document.getElementById('big'); b.firstChild.textContent = '↻ Prehrať znova'; b.style.display = 'flex'; }
+}
+function loop(){
+  let t = now();
+  if (hasAudio && aud.ended && t < TOTAL){ // audio skončilo, dobehne podržanie poslednej snímky
+    if (!loop._end) loop._end = performance.now() - (t - aud.duration)*1000;
+    t = aud.duration + (performance.now() - loop._end)/1000;
+  } else loop._end = 0;
+  if (playing && t >= TOTAL) { finish(); }
+  t = Math.min(t, TOTAL);
+  if (playing) maxSeen = Math.max(maxSeen, t);
+  render(t);
+  document.getElementById('time').textContent = fmt(t) + ' / ' + fmt(TOTAL);
+  if (!document.getElementById('seek')._drag) document.getElementById('seek').value = Math.round(clamp(t/TOTAL)*1000);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- mierka ---------- */
+function fit(){
+  const st = document.getElementById('stage');
+  const k = Math.min(innerWidth/1920, innerHeight/1080);
+  st.style.transform = 'translate(' + ((innerWidth-1920*k)/2) + 'px,' + ((innerHeight-1080*k)/2) + 'px) scale(' + k + ')';
+}
+addEventListener('resize', fit);
+
+/* ---------- štart ---------- */
+function init(){
+  recompute();
+  MOD.sceny.forEach((sc,i)=> S.push(build(sc, i, durs[i])));
+  fit();
+  subsOn = Q.has('titulky') ? Q.get('titulky') !== '0' : (!hasAudio && !MODE_OBS && !MODE_EXPORT);
+  document.getElementById('bSub').classList.toggle('on', subsOn);
+  render(0);
+  if (MODE_EXPORT){
+    window.__duration = TOTAL; window.__seek = (t) => render(t); window.__hasAudio = hasAudio;
+    window.__starts = starts.slice(); window.__durs = durs.slice();
+    window.__audio = AUDIO ? 'audio/' + AUDIO.subor : null; window.__ready = true; return;
+  }
+  requestAnimationFrame(loop);
+  const big = document.getElementById('big');
+  big.onclick = play;
+  if (Q.has('auto')) { play(); }
+  if (MODE_OBS) { big.firstChild.textContent = '▶ Klikni alebo stlač medzerník – nahrávanie'; }
+  document.getElementById('bPlay').onclick = () => playing ? pause() : play();
+  document.getElementById('bPrev').onclick = () => { const t = now(); let i = starts.findIndex((s,k)=> t < (starts[k+1] ?? Infinity)); seekTo(starts[Math.max(0, (t - starts[i] < 1.5 ? i-1 : i))]); };
+  document.getElementById('bNext').onclick = () => { const t = now(); const nx = starts.find(s => s > t + 0.05); if (nx !== undefined) seekTo(nx); };
+  const sk = document.getElementById('seek');
+  sk.oninput = () => { sk._drag = true; seekTo(sk.value/1000*TOTAL); };
+  sk.onchange = () => { sk._drag = false; };
+  document.getElementById('bSub').onclick = (e) => { subsOn = !subsOn; e.target.classList.toggle('on', subsOn); };
+  document.getElementById('bFs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  addEventListener('keydown', (e)=>{ if (e.code === 'Space'){ e.preventDefault(); playing ? pause() : play(); } if (e.code==='ArrowRight') document.getElementById('bNext').click(); if (e.code==='ArrowLeft') document.getElementById('bPrev').click(); });
+  let idleT; addEventListener('mousemove', ()=>{ document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(()=> playing && document.body.classList.add('idle'), 2500); });
+}
+
+// voliteľné nahraté audio: audio/mN.js (časovanie) + audio/mN.mp3
+if (window.BUNDLE_TIMING) { // režim jedného súboru: časovanie a zvuk dodá rodič
+  if (applyAudioTiming(window.BUNDLE_TIMING) && !Q.has('bezzvuku')) { hasAudio = true; aud.src = window.BUNDLE_AUDIO; }
+  init();
+} else {
+const ts = document.createElement('script');
+ts.src = 'audio/m' + MI + '.js';
+ts.onload = () => {
+  if (window.AUDIO_TIMING && applyAudioTiming(window.AUDIO_TIMING) && !Q.has('bezzvuku')){
+    hasAudio = true; aud.src = 'audio/' + AUDIO.subor;
+    aud.onended = () => {};
+  }
+  init();
+};
+ts.onerror = () => init();
+document.head.appendChild(ts);
+}
+})();
+</script>
+</body>
+</html>
