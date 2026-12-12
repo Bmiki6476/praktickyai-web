@@ -25,7 +25,7 @@
   "url": "https://praktickyai.sk/",
   "description": "Školenia umelej inteligencie pre firmy z reálnej praxe: workshopy, AI gramotnosť podľa AI Act, interná smernica a konzultácie.",
   "areaServed": ["SK", "CZ"],
-  "founder": {"@type": "Person", "name": "Miroslav Balaj"},
+  "founder": {"@type": "Person", "name": "Miroslav Balaj", "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Generative AI Leader", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Google Cloud"}, "url": "https://www.coursera.org/account/accomplishments/specialization/84JXXRGFPFVE"}, {"@type": "EducationalOccupationalCredential", "name": "Google AI Professional Certificate", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Google"}, "url": "https://www.coursera.org/account/accomplishments/specialization/MNAE911QEE5E"}, {"@type": "EducationalOccupationalCredential", "name": "Google AI Essentials", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Google"}, "url": "https://www.coursera.org/account/accomplishments/specialization/UQHM2E285RS0"}]},
   "email": "miroslav@praktickyai.sk",
   "sameAs": ["https://www.youtube.com/@praktickyai"],
   "address": {"@type": "PostalAddress", "streetAddress": "Soblahov 934", "postalCode": "913 38", "addressLocality": "Soblahov", "addressCountry": "SK"},
@@ -158,6 +158,21 @@ p{margin:0}
 .sign{font-size:30px;font-weight:500;font-style:italic;letter-spacing:-.01em}
 @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
 
+/* certs */
+.certs{padding-top:0}
+.certs .head-row{margin-bottom:28px}
+.certs h2{font-size:clamp(26px,3.2vw,38px)}
+.cert-total{font-size:15px;color:var(--muted);max-width:340px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.cert{background:var(--navy);color:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;border-top:5px solid var(--mint)}
+.cert .by{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:var(--mint)}
+.cert h3{font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.cert p{font-size:15px;color:#C8D4E6}
+.cert a{margin-top:auto;padding:10px 0 2px;color:#fff;font-weight:700;font-size:15px;text-underline-offset:4px}
+.cert a:hover{color:var(--mint)}
+.hero-cert{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:16px;font-weight:700;text-underline-offset:4px}
+.hero-cert svg{flex:none}
+
 /* faq */
 .faq{max-width:900px}
 .faq-list{border-top:1px solid var(--line)}
@@ -234,6 +249,7 @@ footer a{color:var(--muted-2)}
         <a href="#kontakt" class="btn btn-primary">Dohodnúť 30 min konzultáciu zdarma</a>
         <a href="#cennik" class="btn btn-ghost">Pozrieť cenník</a>
       </div>
+      <a href="#certifikaty" class="hero-cert"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#3CCB8A"/><path d="M7 12.5l3.4 3.4L17.2 9" fill="none" stroke="#0E2240" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>18 absolvovaných kurzov AI od Google a Google Cloud</a>
     </div>
     <figure class="photo">
       <div class="frame" data-ph="Sem príde fotka: img/hala.jpg">
@@ -374,6 +390,38 @@ footer a{color:var(--muted-2)}
       <p>Vo výrobe sa pohybujem 18 rokov a poznám ju vo všetkých aspektoch, od A po Z. Vlastním aj menšiu gastro prevádzku, takže viem, s čím zápasí malý podnikateľ. Za ten čas som videl zmeny, ktorým nikto nerozumel, aj zmeny, ktoré ľudia prijali. Preto AI nezačínam technikou, ale ľuďmi a procesmi.</p>
       <p>Všetko, čo vás naučím, som najprv vyskúšal v ostrej prevádzke. Hovorím po slovensky, česky, poľsky aj anglicky.</p>
       <div class="sign" aria-hidden="true">Miroslav Balaj</div>
+    </div>
+  </div>
+</section>
+
+<section class="section certs" id="certifikaty">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="head">
+        <div class="mono">Certifikáty</div>
+        <h2>Učím druhých, preto sa učím aj sám.</h2>
+      </div>
+      <p class="cert-total">3 certifikáty, 18 kurzov. Programy od Google a Google Cloud, absolvované na platforme Coursera. Každý certifikát si môžete overiť.</p>
+    </div>
+    <div class="cert-grid">
+      <article class="cert">
+        <div class="by"><span>Google Cloud</span><span>5 kurzov</span></div>
+        <h3>Generative AI Leader</h3>
+        <p>Ako generatívna AI mení firmy, čo dokážu AI agenti a ako ju vo firme zaviesť bezpečne.</p>
+        <a href="https://www.coursera.org/account/accomplishments/specialization/84JXXRGFPFVE" target="_blank" rel="noopener" aria-label="Overiť certifikát Generative AI Leader na Coursere">Overiť certifikát ↗</a>
+      </article>
+      <article class="cert">
+        <div class="by"><span>Google</span><span>8 kurzov</span></div>
+        <h3>Google AI Professional Certificate</h3>
+        <p>AI v každodennej práci: analýza dát, prieskum, tvorba obsahu aj vlastné aplikácie bez programovania.</p>
+        <a href="https://www.coursera.org/account/accomplishments/specialization/MNAE911QEE5E" target="_blank" rel="noopener" aria-label="Overiť certifikát Google AI Professional Certificate na Coursere">Overiť certifikát ↗</a>
+      </article>
+      <article class="cert">
+        <div class="by"><span>Google</span><span>5 kurzov</span></div>
+        <h3>Google AI Essentials</h3>
+        <p>Základy AI, písanie dobrých zadaní, vyššia produktivita a zodpovedné používanie.</p>
+        <a href="https://www.coursera.org/account/accomplishments/specialization/UQHM2E285RS0" target="_blank" rel="noopener" aria-label="Overiť certifikát Google AI Essentials na Coursere">Overiť certifikát ↗</a>
+      </article>
     </div>
   </div>
 </section>
