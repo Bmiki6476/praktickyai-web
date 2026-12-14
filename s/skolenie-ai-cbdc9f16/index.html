@@ -92,6 +92,7 @@ table.rec th,table.rec td{border-bottom:1px solid var(--line);padding:8px;text-a
   <div class="hd"><img src="assets/logo_budis.png" alt="Budiš a. s."><div class="tt">Bezpečné používanie AI</div><div class="who" id="who"></div></div>
   <div class="steps" id="steps"></div>
 </header>
+<div id="sync" role="status" style="max-width:1180px;margin:0 auto;padding:0 24px"></div>
 <main id="app"></main>
 <div id="cert"></div>
 
@@ -99,7 +100,9 @@ table.rec th,table.rec td{border-bottom:1px solid var(--line);padding:8px;text-a
 <script>
 (function(){
 const O = OBSAH, MODS = O.moduly, N = MODS.length;
-const LS_STAV = 'budis_ai_skolenie_stav', LS_ZAZ = 'budis_ai_skolenie_zaznamy';
+const LS_STAV = 'budis_ai_skolenie_stav', LS_ZAZ = 'budis_ai_skolenie_zaznamy', LS_FRONT = 'budis_ai_skolenie_neodoslane', LS_ODOSL = 'budis_ai_skolenie_odoslane';
+// evidencia absolventov (Google Apps Script „Školenie AI BUDIŠ – evidencia“, zdroj backend/Code.gs)
+const API = 'https://script.google.com/macros/s/AKfycbxJPWdpjkAGDpySUZNKqtooHSFN286dw6g6OhHoUTRz_nDBTiumrDs7gQ58LdMQhn5iJA/exec';
 const Q = new URLSearchParams(location.search);
 const RYCHLO = Q.has('rychlo'); // testovanie: video netreba dopozerať
 const app = document.getElementById('app');
@@ -122,7 +125,7 @@ function steps(){
 
 /* ---------- úvod ---------- */
 function uvod(){
-  const zap = st.ucastnik && st.krok !== 'uvod';
+  const zap = st.ucastnik && st.krok !== 'uvod', hot = st.krok === 'hotovo';
   app.innerHTML = `
   <div class="grid">
    <div>
@@ -137,9 +140,9 @@ function uvod(){
    </div>
    <div>
     <div class="card">
-      <h2>${zap ? 'Pokračovať v školení' : 'Začni tu'}</h2>
-      ${zap ? `<p>Rozpracované školenie: <b>${esc(st.ucastnik.meno)}</b>, modul ${Math.min(st.modul+1,N)} z ${N}.</p>
-        <div class="row"><button class="b" id="cont">Pokračovať</button><button class="l" id="reset">Začať odznova (iný človek)</button></div>` : `
+      <h2>${hot ? 'Školenie máš hotové' : zap ? 'Pokračovať v školení' : 'Začni tu'}</h2>
+      ${zap ? `<p>${hot ? `Absolvoval(a): <b>${esc(st.ucastnik.meno)}</b>.` : `Rozpracované školenie: <b>${esc(st.ucastnik.meno)}</b>, modul ${Math.min(st.modul+1,N)} z ${N}.`}</p>
+        <div class="row"><button class="b" id="cont">${hot ? 'Zobraziť doklad' : 'Pokračovať'}</button><button class="l" id="reset">${hot ? 'Nový účastník' : 'Začať odznova (iný človek)'}</button></div>` : `
       <label for="meno">Meno a priezvisko</label><input type="text" id="meno" autocomplete="name">
       <label for="prev">Prevádzka</label><select id="prev"><option value="">– vyber –</option>${O.prevadzky.map(p=>`<option>${esc(p)}</option>`).join('')}</select>
       <label for="poz">Pracovná pozícia</label><input type="text" id="poz">
@@ -147,15 +150,16 @@ function uvod(){
       <div class="radio"><label><input type="radio" name="lic" value="áno"> áno</label><label><input type="radio" name="lic" value="nie" checked> nie</label></div>
       <div class="err" id="err"></div>
       <div class="row"><button class="b" id="go">Spustiť školenie</button></div>
-      <p class="note" style="margin-top:16px">Údaje slúžia len na doklad o absolvovaní školenia (záznam pre personálne oddelenie). Ukladajú sa iba v tomto počítači.</p>`}
+      <p class="note" style="margin-top:16px">Údaje slúžia len na doklad o absolvovaní školenia. Po úspešnom teste sa meno, prevádzka, pozícia a výsledok zapíšu do evidencie absolventov, ktorú vedie garant AI.</p>`}
     </div>
    </div>
   </div>
-  <p class="note" style="text-align:right"><a href="#zaznamy" id="adm" style="color:var(--muted)">Záznamy na tomto počítači</a> · verzia ${esc(O.verzia)}</p>`;
+  <p class="note" style="text-align:right"><a href="#zaznamy" id="adm" style="color:var(--muted)">Záznamy na tomto počítači</a> · <a href="#prehlad" id="adm2" style="color:var(--muted)">Prehľad pre garanta</a> · verzia ${esc(O.verzia)}</p>`;
   document.getElementById('adm').onclick = (e)=>{ e.preventDefault(); admin(); };
+  document.getElementById('adm2').onclick = (e)=>{ e.preventDefault(); prehlad(); };
   if (zap){
     document.getElementById('cont').onclick = render;
-    document.getElementById('reset').onclick = ()=>{ if (confirm('Zahodiť rozpracované školenie a začať odznova?')){ st = fresh(); save(); render(); } };
+    document.getElementById('reset').onclick = ()=>{ if (hot || confirm('Zahodiť rozpracované školenie a začať odznova?')){ st = fresh(); save(); render(); } };
     return;
   }
   document.getElementById('go').onclick = ()=>{
@@ -273,6 +277,7 @@ function zapis(s){
     smernica: 'SM-12, vyd. 1', potvrdenie: true });
   z.id = 'AI-' + kon.toISOString().slice(0,10).replace(/-/g,'') + '-' + hash(JSON.stringify(z)).slice(0,6);
   const all = zaznamy(); all.push(z); localStorage.setItem(LS_ZAZ, JSON.stringify(all));
+  const fr = front(); fr.push(z); localStorage.setItem(LS_FRONT, JSON.stringify(fr));
   st.krok = 'hotovo'; st.zaznam = z; save();
   return z;
 }
@@ -303,6 +308,7 @@ function doklad(z){
   app.innerHTML = `
    <h1>Doklad je pripravený</h1>
    <div class="card"><p><b>${esc(z.meno)}</b> · ${esc(z.prevadzka)} · výsledok ${z.skore}/15 · číslo dokladu <b>${esc(z.id)}</b></p>
+   <p id="odosl" class="note" style="font-weight:600"></p>
    <div class="row"><button class="b" id="pr">Vytlačiť / uložiť ako PDF</button><button class="l" id="csv">Stiahnuť záznam (CSV)</button><button class="l" id="novy">Nový účastník</button></div>
    <p class="note">V okne tlače zvoľ tlačiareň alebo „Uložiť ako PDF“. Na zdieľanom počítači na prevádzke potom klikni na „Nový účastník“.</p></div>
    <div class="card" style="padding:18px">${certHTML(z)}</div>
@@ -310,6 +316,120 @@ function doklad(z){
   document.getElementById('pr').onclick = ()=> print();
   document.getElementById('csv').onclick = ()=> stiahniCSV([z], 'zaznam_' + z.id + '.csv');
   document.getElementById('novy').onclick = ()=>{ st = fresh(); save(); render(); };
+  stavOdoslania(z);
+}
+
+/* ---------- odoslanie výsledku do evidencie ---------- */
+function front(){ try { return JSON.parse(localStorage.getItem(LS_FRONT)) || []; } catch(e){ return []; } }
+async function apiPost(data){
+  const r = await fetch(API, {method:'POST', body: JSON.stringify(data)}); // text/plain → bez CORS preflightu
+  return r.json();
+}
+function odoslane(){ try { return JSON.parse(localStorage.getItem(LS_ODOSL)) || []; } catch(e){ return []; } }
+// výsledky z prvej verzie stránky (10.–14. 12. 2026) ostali len v prehliadači → zaradiť na odoslanie
+function zaradStare(){
+  const uz = new Set(odoslane().concat(front().map(x => x.id)));
+  const stare = zaznamy().filter(z => z && z.id && !uz.has(z.id));
+  if (stare.length) localStorage.setItem(LS_FRONT, JSON.stringify(front().concat(stare)));
+}
+let odosielanie = null; // vždy beží najviac jedno odosielanie
+function odosliFront(){
+  if (!odosielanie) odosielanie = odosliVsetko().finally(()=>{ odosielanie = null; });
+  return odosielanie;
+}
+async function odosliVsetko(){
+  const skusene = new Set(); let z;
+  while ((z = front().find(x => !skusene.has(x.id)))){
+    skusene.add(z.id);
+    try {
+      const odp = await apiPost(Object.assign({typ:'vysledok'}, z));
+      if (!odp.ok) continue;
+      localStorage.setItem(LS_ODOSL, JSON.stringify(odoslane().concat(z.id)));
+      localStorage.setItem(LS_FRONT, JSON.stringify(front().filter(x => x.id !== z.id)));
+    } catch(e){ /* ostáva vo fronte, skúsi sa pri ďalšom otvorení */ }
+  }
+}
+async function dosliPriOtvoreni(){
+  zaradStare();
+  const cakaju = front(); if (!cakaju.length) return;
+  const el = document.getElementById('sync');
+  const box = (txt, cls) => { el.innerHTML = `<div class="card ${cls}" style="margin:20px 0 0;padding:16px 22px;font-weight:600">${txt}</div>`; };
+  box('Zapisujem tvoj výsledok do evidencie absolventov…', '');
+  await odosliFront();
+  const zost = new Set(front().map(x => x.id));
+  const hotove = cakaju.filter(z => !zost.has(z.id));
+  if (hotove.length === cakaju.length) box('✓ Zapísané v evidencii absolventov: ' + hotove.map(z => `${esc(z.meno)} (${esc(z.skore)}/15)`).join(', ') + '. Školenie netreba opakovať.', 'pass');
+  else { box('Výsledok sa nepodarilo zapísať do evidencie – skontroluj pripojenie na internet. <button class="l" id="znovaSync">Skúsiť znova</button>', 'fail');
+    document.getElementById('znovaSync').onclick = dosliPriOtvoreni; }
+}
+async function stavOdoslania(z){
+  const el = document.getElementById('odosl'); if (!el) return;
+  if (!front().some(x => x.id === z.id)) { el.innerHTML = '<span class="pass">✓ Výsledok je zapísaný v evidencii absolventov.</span>'; return; }
+  el.textContent = 'Zapisujem výsledok do evidencie absolventov…';
+  await odosliFront();
+  const el2 = document.getElementById('odosl'); if (!el2) return;
+  if (!front().some(x => x.id === z.id)) el2.innerHTML = '<span class="pass">✓ Výsledok je zapísaný v evidencii absolventov.</span>';
+  else { el2.innerHTML = '<span class="fail">Výsledok sa nepodarilo odoslať – skontroluj pripojenie na internet.</span> <button class="l" id="znovaOdosl">Skúsiť znova</button>';
+    document.getElementById('znovaOdosl').onclick = ()=> stavOdoslania(z); }
+}
+
+/* ---------- prehľad absolventov pre garanta (heslo je v Google tabuľke, hárok Nastavenia) ---------- */
+let PREH = null;
+function prehlad(){
+  steps();
+  const heslo = sessionStorage.getItem('budis_ai_heslo') || '';
+  if (!PREH){
+    app.innerHTML = `<h1>Prehľad absolventov</h1>
+     <div class="card" style="max-width:520px"><label for="hes">Heslo</label><input type="password" id="hes" autocomplete="current-password">
+     <div class="err" id="herr"></div><div class="row"><button class="b" id="hgo">Zobraziť</button><button class="l" id="back">Späť</button></div>
+     <p class="note">Heslo je v Google tabuľke „Školenie AI BUDIŠ – absolventi“, hárok Nastavenia.</p></div>`;
+    const hes = document.getElementById('hes'); hes.value = heslo;
+    const go = async ()=>{
+      document.getElementById('herr').textContent = 'Načítavam…';
+      try {
+        const odp = await apiPost({typ:'zoznam', heslo: hes.value});
+        if (!odp.ok) return document.getElementById('herr').textContent = odp.chyba || 'Chyba.';
+        sessionStorage.setItem('budis_ai_heslo', hes.value);
+        PREH = odp; prehlad();
+      } catch(e){ document.getElementById('herr').textContent = 'Nepodarilo sa spojiť s evidenciou.'; }
+    };
+    document.getElementById('hgo').onclick = go; hes.onkeydown = e => { if (e.key === 'Enter') go(); };
+    document.getElementById('back').onclick = ()=>{ history.replaceState(null,'',location.pathname + location.search); render(); };
+    if (heslo) go();
+    return;
+  }
+  const all = PREH.zaznamy.slice().sort((a,b)=> String(b.koniec).localeCompare(String(a.koniec)));
+  const prev = [...new Set(all.map(r=>r.prevadzka))].sort();
+  app.innerHTML = `<h1>Prehľad absolventov</h1>
+   <div class="card">
+    <div class="row" style="margin-top:0"><select id="fprev" style="max-width:240px"><option value="">Všetky prevádzky</option>${prev.map(p=>`<option>${esc(p)}</option>`).join('')}</select>
+      <input type="text" id="fhl" placeholder="Hľadať meno…" style="max-width:260px">
+      <span class="note" id="pocet"></span></div>
+    <div style="overflow-x:auto;margin-top:14px"><table class="rec" id="tab"></table></div>
+    <div class="row"><button class="b" id="tlvs">Vytlačiť doklady (zobrazené)</button><button class="l" id="exp">Stiahnuť CSV</button>
+     <a class="l" href="${esc(PREH.tabulka)}" target="_blank" rel="noopener" style="text-decoration:none;padding:12px 20px;border:1px solid var(--line);border-radius:12px;font-weight:600;color:var(--navy)">Otvoriť Google tabuľku</a>
+     <button class="l" id="obn">Obnoviť</button><button class="l" id="back">Späť</button></div>
+   </div>`;
+  let vid = all;
+  const kresli = ()=>{
+    const fp = document.getElementById('fprev').value, fh = document.getElementById('fhl').value.trim().toLowerCase();
+    vid = all.filter(r => (!fp || r.prevadzka === fp) && (!fh || String(r.meno).toLowerCase().includes(fh)));
+    document.getElementById('pocet').textContent = vid.length + ' z ' + all.length;
+    document.getElementById('tab').innerHTML = `<tr><th>Meno</th><th>Prevádzka</th><th>Pozícia</th><th>Absolvované</th><th>Body</th><th>Doklad</th><th></th></tr>` +
+      vid.map((r,i)=>`<tr><td>${esc(r.meno)}</td><td>${esc(r.prevadzka)}</td><td>${esc(r.pozicia)}</td><td>${fd(r.koniec)}</td><td>${esc(r.skore)}/${esc(r.z)}</td><td>${esc(r.id)}</td><td><button class="l" data-i="${i}" style="padding:6px 12px;font-size:14px">Doklad</button></td></tr>`).join('');
+    document.querySelectorAll('#tab button[data-i]').forEach(b => b.onclick = ()=> tlac([vid[+b.dataset.i]]));
+  };
+  const tlac = rows => {
+    if (!rows.length) return;
+    document.getElementById('cert').innerHTML = rows.map((r,i)=>`<div style="${i < rows.length-1 ? 'page-break-after:always' : ''}">${certHTML(r)}</div>`).join('');
+    print();
+  };
+  document.getElementById('fprev').onchange = kresli; document.getElementById('fhl').oninput = kresli;
+  document.getElementById('tlvs').onclick = ()=> tlac(vid);
+  document.getElementById('exp').onclick = ()=> stiahniCSV(vid, 'skolenie_AI_absolventi_' + new Date().toISOString().slice(0,10) + '.csv');
+  document.getElementById('obn').onclick = ()=>{ PREH = null; prehlad(); };
+  document.getElementById('back').onclick = ()=>{ PREH = null; history.replaceState(null,'',location.pathname + location.search); render(); };
+  kresli();
 }
 const COLS = [['id','Číslo dokladu'],['meno','Meno a priezvisko'],['prevadzka','Prevádzka'],['pozicia','Pracovná pozícia'],['licencia','Licencia AI'],['zaciatok','Začiatok'],['koniec','Koniec'],['skore','Body'],['z','Z'],['pokus','Pokus'],['verzia','Verzia školenia'],['smernica','Smernica']];
 function stiahniCSV(rows, name){
@@ -326,7 +446,7 @@ function admin(){
    <div class="card">${all.length ? `<table class="rec"><tr>${COLS.slice(0,9).map(c=>`<th>${c[1]}</th>`).join('')}</tr>
      ${all.map(r=>`<tr>${COLS.slice(0,9).map(c=>`<td>${esc(c[0]==='zaciatok'||c[0]==='koniec'?fd(r[c[0]]):r[c[0]])}</td>`).join('')}</tr>`).join('')}</table>` : '<p>Zatiaľ žiadne záznamy.</p>'}
    <div class="row"><button class="b" id="exp" ${all.length?'':'disabled'}>Stiahnuť všetko (CSV pre personálne)</button><button class="l" id="back">Späť</button><button class="l" id="del" ${all.length?'':'disabled'} style="margin-left:auto;color:var(--red)">Vymazať záznamy z tohto PC</button></div>
-   <p class="note">Záznamy sa ukladajú len v tomto prehliadači na tomto počítači. Pred vymazaním si ich stiahni.</p></div>`;
+   <p class="note">Toto sú záznamy uložené v tomto prehliadači. Všetkých absolventov nájde garant v Prehľade pre garanta.</p></div>`;
   document.getElementById('back').onclick = render;
   document.getElementById('exp').onclick = ()=> stiahniCSV(all, 'skolenie_AI_zaznamy_' + new Date().toISOString().slice(0,10) + '.csv');
   document.getElementById('del').onclick = ()=>{ if (confirm('Naozaj vymazať ' + all.length + ' záznamov z tohto počítača? Stiahol si si ich?')){ localStorage.removeItem(LS_ZAZ); admin(); } };
@@ -341,7 +461,9 @@ function render(){
   if (st.krok === 'vysledok') return vysledok();
   if (st.krok === 'hotovo') return doklad(st.zaznam);
 }
-if (location.hash === '#zaznamy') { steps(); admin(); }
+dosliPriOtvoreni(); // staré výsledky a to, čo sa minule nepodarilo odoslať
+if (location.hash === '#prehlad') { prehlad(); }
+else if (location.hash === '#zaznamy') { steps(); admin(); }
 else if (st.krok !== 'uvod' && st.ucastnik) { steps(); uvod(); }
 else render();
 })();
